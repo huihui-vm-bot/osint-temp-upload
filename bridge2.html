@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><body><script>
+Promise.all([
+  fetch("https://raw.githubusercontent.com/huihui-vm-bot/osint-temp-upload/refs/heads/main/meta_botsuspect_part0.csv").then(r => r.text()),
+  fetch("https://raw.githubusercontent.com/huihui-vm-bot/osint-temp-upload/refs/heads/main/meta_botsuspect_part1.csv").then(r => r.text())
+]).then(([a, b]) => {
+  parent.postMessage({__csv: a + "\n" + b.split("\n").slice(1).join("\n")}, "*");
+}).catch(e => parent.postMessage({__err: String(e)}, "*"));
+</script></body></html>
