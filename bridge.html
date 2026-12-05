@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html><body><script>
+fetch("https://raw.githubusercontent.com/huihui-vm-bot/osint-temp-upload/refs/heads/main/meta_premium_upload.csv")
+  .then(r => r.text())
+  .then(t => parent.postMessage({__csv: t}, "*"))
+  .catch(e => parent.postMessage({__err: String(e)}, "*"));
+</script></body></html>
